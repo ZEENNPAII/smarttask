@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartTask - Student Productivity Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1><i class="fas fa-graduation-cap"></i> SmartTask</h1>
+            <p>Student Productivity Planner</p>
+        </header>
+
+        <!-- Dashboard -->
+        <main class="dashboard" id="dashboard">
+            <div class="dashboard-header">
+                <h2>Today's Schedule Overview</h2>
+                <div class="date-display" id="currentDate"></div>
+            </div>
+
+            <div class="dashboard-cards">
+                <div class="card" onclick="syncSchedule()">
+                    <div class="card-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Sync Schedule</h3>
+                    <p>Import from Google Calendar or School System</p>
+                </div>
+
+                <div class="card" onclick="showAddTaskForm()">
+                    <div class="card-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3>Add Task</h3>
+                    <p>Create a new task manually</p>
+                </div>
+
+                <div class="card" onclick="showCalendar()">
+                    <div class="card-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>View Calendar</h3>
+                    <p>See all your tasks and deadlines</p>
+                </div>
+
+                <div class="card" onclick="checkReminders()">
+                    <div class="card-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Check Reminders</h3>
+                    <p>View upcoming deadlines</p>
+                </div>
+            </div>
+
+            <!-- Today's Tasks Preview -->
+            <div class="today-tasks" id="todayTasks">
+                <h3>Today's Tasks</h3>
+                <div class="tasks-list" id="todayTasksList">
+                    <!-- Tasks will be populated here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Add Task Modal -->
+        <div class="modal" id="addTaskModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Add New Task</h2>
+                    <span class="close" onclick="closeModal('addTaskModal')">&times;</span>
+                </div>
+                <form id="addTaskForm">
+                    <div class="form-group">
+                        <label for="taskTitle">Task Title</label>
+                        <input type="text" id="taskTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDescription">Description</label>
+                        <textarea id="taskDescription" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskDate">Due Date</label>
+                        <input type="date" id="taskDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskTime">Due Time</label>
+                        <input type="time" id="taskTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="taskPriority">Priority</label>
+                        <select id="taskPriority" required>
+                            <option value="low">Low</option>
+                            <option value="medium">Medium</option>
+                            <option value="high">High</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" onclick="closeModal('addTaskModal')" class="btn btn-secondary">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Add Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Calendar Modal -->
+        <div class="modal" id="calendarModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Task Calendar</h2>
+                    <span class="close" onclick="closeModal('calendarModal')">&times;</span>
+                </div>
+                <div class="calendar-content">
+                    <div class="calendar-filters">
+                        <button class="filter-btn active" onclick="filterTasks('all')">All</button>
+                        <button class="filter-btn" onclick="filterTasks('high')">High Priority</button>
+                        <button class="filter-btn" onclick="filterTasks('medium')">Medium Priority</button>
+                        <button class="filter-btn" onclick="filterTasks('low')">Low Priority</button>
+                    </div>
+                    <div class="tasks-calendar" id="tasksCalendar">
+                        <!-- Tasks will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reminders Modal -->
+        <div class="modal" id="remindersModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Upcoming Reminders</h2>
+                    <span class="close" onclick="closeModal('remindersModal')">&times;</span>
+                </div>
+                <div class="reminders-content" id="remindersContent">
+                    <!-- Reminders will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Sync Status Modal -->
+        <div class="modal" id="syncModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Syncing Schedule</h2>
+                </div>
+                <div class="sync-content">
+                    <div class="sync-animation">
+                        <i class="fas fa-sync-alt fa-spin"></i>
+                    </div>
+                    <p id="syncStatus">Connecting to Google Calendar or School System...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
